@@ -1,0 +1,7 @@
+requests
+pywin32
+psutil
+pandas
+openpyxl
+tkcalendar
+playwright

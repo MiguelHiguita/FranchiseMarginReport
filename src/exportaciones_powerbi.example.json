@@ -1,0 +1,236 @@
+{
+  "descripcion": "Example of the structure produced by tools/capturar_exportaciones_powerbi.py: 'Exportar datos' requests (POST /powerbi/api/explore/reports/<id>/export/xlsx) of dashboard visuals, in download order. main.py replaces __DESDE_ISO__/__HASTA_ISO__ (yyyy-mm-dd) and __DESDE__/__HASTA__ (dd/mm/yyyy); HASTA is the day after the end date. All table, column and filter names are fictitious.",
+  "capturado": "2000-01-01 00:00",
+  "informes": [
+    {
+      "clave": "margen_franquicias",
+      "visual": "EXAMPLE VISUAL",
+      "cuerpo": {
+        "exportDataType": 0,
+        "executeSemanticQueryRequest": {
+          "version": "1.0.0",
+          "queries": [
+            {
+              "Query": {
+                "Commands": [
+                  {
+                    "SemanticQueryDataShapeCommand": {
+                      "Query": {
+                        "Version": 2,
+                        "From": [
+                          {
+                            "Name": "s",
+                            "Entity": "Stores",
+                            "Type": 0
+                          },
+                          {
+                            "Name": "m",
+                            "Entity": "Margin Facts",
+                            "Type": 0
+                          },
+                          {
+                            "Name": "c",
+                            "Entity": "Calendar",
+                            "Type": 0
+                          }
+                        ],
+                        "Select": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "STORE_TYPE"
+                            },
+                            "Name": "Stores.STORE_TYPE",
+                            "NativeReferenceName": "TIPO TIENDA"
+                          },
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "s"
+                                }
+                              },
+                              "Property": "STORE_NAME"
+                            },
+                            "Name": "Stores.STORE_NAME",
+                            "NativeReferenceName": "TIENDA"
+                          },
+                          {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "m"
+                                }
+                              },
+                              "Property": "Margin %"
+                            },
+                            "Name": "Measures.Margin %",
+                            "NativeReferenceName": "MARGEN FRANQUICIA"
+                          }
+                        ],
+                        "Where": [
+                          {
+                            "Condition": {
+                              "And": {
+                                "Left": {
+                                  "Comparison": {
+                                    "ComparisonKind": 2,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "c"
+                                          }
+                                        },
+                                        "Property": "Date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'__DESDE_ISO__T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Right": {
+                                  "Comparison": {
+                                    "ComparisonKind": 3,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "c"
+                                          }
+                                        },
+                                        "Property": "Date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'__HASTA_ISO__T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "Condition": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "s"
+                                        }
+                                      },
+                                      "Property": "BRAND_GROUP"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'GROUP-1'"
+                                      }
+                                    }
+                                  ],
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'GROUP-2'"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        ],
+                        "OrderBy": [
+                          {
+                            "Direction": 1,
+                            "Expression": {
+                              "Measure": {
+                                "Expression": {
+                                  "SourceRef": {
+                                    "Source": "m"
+                                  }
+                                },
+                                "Property": "Margin %"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "Binding": {
+                        "Primary": {
+                          "Groupings": [
+                            {
+                              "Projections": [
+                                0,
+                                1,
+                                2
+                              ],
+                              "Subtotal": 0
+                            }
+                          ]
+                        },
+                        "DataReduction": {
+                          "Primary": {
+                            "Top": {
+                              "Count": 1000000
+                            }
+                          },
+                          "Secondary": {
+                            "Top": {
+                              "Count": 100
+                            }
+                          }
+                        },
+                        "Version": 1
+                      }
+                    }
+                  },
+                  {
+                    "ExportDataCommand": {
+                      "Columns": [
+                        {
+                          "QueryName": "Stores.STORE_TYPE",
+                          "Name": "TIPO TIENDA"
+                        },
+                        {
+                          "QueryName": "Stores.STORE_NAME",
+                          "Name": "TIENDA"
+                        },
+                        {
+                          "QueryName": "Measures.Margin %",
+                          "Name": "MARGEN FRANQUICIA"
+                        }
+                      ],
+                      "Ordering": [
+                        0,
+                        1,
+                        2
+                      ],
+                      "FiltersDescription": "Filtros aplicados: \nDate el o después del __DESDE__ y antes del __HASTA__\nBRAND_GROUP es GROUP-1, GROUP-2"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "cancelQueries": [],
+          "userPreferredLocale": "es"
+        }
+      }
+    }
+  ]
+}
